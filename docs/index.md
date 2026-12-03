@@ -19,6 +19,11 @@ limitations under the License.
 Create a portable package of a CWL workflow and its metadata, optionally including
 an actual CWLProv execution.
 
+!!! important "Python version support"
+
+    Starting with version 0.2.0, Python 3.10 support has been removed because it has
+    reached end of life (EOL). Python 3.15 is now supported.
+
 - [Tutorial](tutorials/first-steps.md): create a crate from the included example.
 - [Installation](how-to/install.md): install the plugin alongside the runtime.
 - [CLI guide](how-to/use-cli.md): workflow, execution, attachments, and ZIP output.

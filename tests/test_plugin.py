@@ -27,7 +27,7 @@ from click.testing import CliRunner
 from cwltool.main import main as cwl_main
 from pydantic import ValidationError
 from rocrate.rocrate import ROCrate
-from transpiler_mate.api import PluginError, PluginFailureError
+from transpiler_mate.api import Person, PluginError, PluginFailureError
 from transpiler_mate.runtime.cli import main
 from transpiler_mate.runtime.context_resolver import DefaultTranspilerContextResolver
 
@@ -266,3 +266,20 @@ def test_rejects_main_activity_that_is_not_workflow_run(
     activity = Mock(label="Invalid main activity", type="wfprov:ProcessRun")
     with pytest.raises(ValueError, match="must be a wfprov:WorkflowRun"):
         builder.add_action(ROCrate(), activity)
+
+
+def test_optional_metadata_and_full_name(context: Any, tmp_path: Path) -> None:
+    context.metadata.publisher = None
+    context.metadata.software_help = None
+    context.metadata.author = Person(name="Ada Lovelace", email="ada@example.org")
+    output = tmp_path / "crate"
+    cwl2rocrate.execute(context, CWL2ROCrateOptions(output=output))
+    entities = graph(output)
+    workflow = entities["workflow.cwl"]
+    assert "publisher" not in workflow
+    assert "subjectOf" not in workflow
+    author = entities[workflow["author"]["@id"]]
+    assert author["name"] == "Ada Lovelace"
+    assert "full_name" not in author
+    assert "givenName" not in author
+    assert "familyName" not in author
