@@ -25,9 +25,13 @@ Package a selected CWL workflow as a **Workflow RO-Crate**, or provide a CWLProv
 execution directory to create a **Provenance Run Crate**. The plugin runs through
 Transpiler-Mate and never executes the supplied workflow.
 
+> [!IMPORTANT]
+> Starting with version 0.2.0, Python 3.10 support has been removed because it has
+> reached end of life (EOL). Python 3.15 is now supported.
+
 ## Install
 
-From this repository, using Python 3.10 or newer:
+From this repository, using Python 3.11 or newer:
 
 ```console
 python -m pip install . transpiler-mate-runtime

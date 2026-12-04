@@ -13,7 +13,7 @@
 # limitations under the License.
 
 [build-system]
-requires = ["hatchling>=1.25"]
+requires = ["hatchling>=1.33.0"]
 build-backend = "hatchling.build"
 
 [project]
@@ -21,7 +21,7 @@ name = "cwl2ro-crate"
 dynamic = ["version"]
 description = "Package CWL workflows and CWLProv runs as RO-Crates."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 authors = [
@@ -36,31 +36,31 @@ classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
   "Programming Language :: Python",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Programming Language :: Python :: Implementation :: CPython",
   "Programming Language :: Python :: Implementation :: PyPy",
 ]
 dependencies = [
-  "transpiler-mate-api>=1.0.0",
+  "transpiler-mate-api>=1.1.0",
   "loguru==0.7.3",
-  "cwltool>=3.1.20240508115724,<4",
+  "cwltool>=3.3.20261106131234,<4",
   "pydantic>=2,<3",
-  "rocrate==0.15.1",
+  "rocrate==0.17.0",
   "cwlprov==0.2.1",
   "bdbag>=1.8,<2",
   "bagit>=1.9,<2",
-  "networkx>=3.1,<4",
-  "prov==1.5.1",
-  "roc-validator==0.11.4"
+  "networkx>=3.7,<4",
+  "prov==1.5.1", # cwlprov>=0.2.1 depends on prov==1.5.1
+  "roc-validator==0.14.0"
 ]
 
 [project.optional-dependencies]
 test = [
-  "pytest>=9.1.1,<10",
+  "pytest>=9.2.0,<10",
   "pytest-cov>=7.1.0,<8",
   "transpiler-mate-runtime>=1.0.1,<2",
 ]
@@ -142,7 +142,7 @@ exclude_lines = [
 skip-install = false
 features = ["test"]
 dependencies = [
-  "pytest>=9.1.1,<10",
+  "pytest>=9.2.0,<10",
   "pytest-cov>=7.1.0,<8",
 ]
 
@@ -153,7 +153,7 @@ test-cov = "pytest --cov=cwl2ro_crate --cov-report=term-missing --cov-report=xml
 test-show-setup = "pytest --setup-show {args:tests}"
 
 [[tool.hatch.envs.test.matrix]]
-python = ["3.10", "3.11", "3.12", "3.13", "3.14"]
+python = ["3.12", "3.13", "3.14", "3.15"]
 
 # ---------------------------------------------------------------------------
 # Pytest
@@ -177,10 +177,10 @@ xfail_strict = true
 skip-install = false
 dependencies = [
   "mypy>=2.3.0",
-  "ruff>=0.16.0",
+  "ruff>=0.17.6",
   "bandit>=1.9.4",
-  "transpiler-mate-runtime>=1.0.1,<2",
-  "pytest>=9.1.1,<10",
+  "transpiler-mate-runtime>=1.4.0,<2",
+  "pytest>=9.2.0,<10",
 ]
 
 # ---------------------------------------------------------------------------

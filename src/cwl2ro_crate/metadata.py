@@ -32,6 +32,8 @@ def add_value(crate: Any, value: Any, identifier: str) -> Any:
     properties = {}
     for source_key, item in value.items():
         key = source_key.removeprefix(SCHEMA)
+        if key == "full_name":
+            key = "name"
         properties[key] = (
             item.removeprefix(SCHEMA)
             if key == "@type" and isinstance(item, str)
