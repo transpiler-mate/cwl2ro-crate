@@ -153,7 +153,7 @@ test-cov = "pytest --cov=cwl2ro_crate --cov-report=term-missing --cov-report=xml
 test-show-setup = "pytest --setup-show {args:tests}"
 
 [[tool.hatch.envs.test.matrix]]
-python = ["3.11", "3.12", "3.13", "3.14", "3.15"]
+python = ["3.12", "3.13", "3.14", "3.15"]
 
 # ---------------------------------------------------------------------------
 # Pytest
