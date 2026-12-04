@@ -1,3 +1,9 @@
+<<<<<<< HEAD
 mkdocs>=1.6.1,<2
 mkdocstrings[python]>=1.0.6
 pymdown-extensions>=12.3
+=======
+mkdocs>=1.6,<2
+mkdocstrings[python]>=1.0.6
+pymdown-extensions>=10
+>>>>>>> c34f7a11e1ab916b51e2ca40ee474af059323e08
